@@ -1,0 +1,1206 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3528黄色LED_高亮贴片灯珠选型参数_3528黄光灯珠封装应用解析</title>
+<meta name="description" content="3528黄色LED是主流贴片黄光光源，本文详解3528黄光灯珠封装尺寸、亮度与电压参数、SMT贴装工艺、老化测试与典型应用场景，助力照明选型。">
+<meta name="keywords" content="3528黄色LED,3528黄光灯珠,贴片LED,黄色贴片灯珠,3528灯珠参数">
+<meta name="theme-color" content="#F2A93B">
+<link rel="canonical" href="https://www.led3528yellow.com/">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Brand",
+  "name": "3528黄色LED",
+  "alternateName": "3528黄光灯珠",
+  "description": "3528黄色LED是一种3.5mm×2.8mm规格的贴片黄光LED灯珠，广泛用于指示灯、氛围照明与背光模组。",
+  "url": "https://www.led3528yellow.com/",
+  "areaServed": "中国",
+  "foundingDate": "2012-05-18",
+  "slogan": "让每一颗黄光贴片灯珠稳定发光"
+}
+</script>
+<style>
+:root{
+  --brand:#F2A93B;
+  --brand-deep:#C97C12;
+  --brand-soft:#FFF3DC;
+  --ink:#1E2530;
+  --ink-2:#3C4757;
+  --muted:#66707F;
+  --line:#E4E8EF;
+  --bg:#F6F8FB;
+  --white:#FFFFFF;
+  --ok:#1F9D6B;
+  --radius:16px;
+  --shadow:0 8px 28px rgba(31,42,58,.08);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;font-size:16px}
+body{
+  margin:0;
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--brand-deep);outline-offset:2px;border-radius:6px}
+.wrap{width:min(1180px,92vw);margin-inline:auto}
+.eyebrow{
+  display:inline-block;font-size:.78rem;letter-spacing:.14em;font-weight:700;
+  color:var(--brand-deep);background:var(--brand-soft);
+  padding:.34rem .8rem;border-radius:999px;margin:0 0 .9rem;
+}
+h1,h2,h3,h4{line-height:1.3;margin:0 0 .6rem;letter-spacing:-.01em}
+h1{font-size:clamp(1.7rem,4.4vw,2.9rem)}
+h2{font-size:clamp(1.35rem,2.7vw,2rem)}
+h3{font-size:clamp(1.05rem,1.7vw,1.28rem)}
+p{margin:0 0 1rem;color:var(--ink-2)}
+
+/* ============ 顶部提示条 ============ */
+.topbar{
+  background:linear-gradient(90deg,#1E2530,#2C3648);
+  color:#E8ECF3;font-size:.82rem;padding:.45rem 0;
+}
+.topbar .wrap{display:flex;flex-wrap:wrap;gap:.6rem 1.4rem;justify-content:space-between;align-items:center}
+.topbar span{opacity:.86}
+.topbar b{color:var(--brand)}
+
+/* ============ 导航 ============ */
+header.site{
+  position:sticky;top:0;z-index:60;background:rgba(255,255,255,.9);
+  backdrop-filter:saturate(180%) blur(12px);border-bottom:1px solid var(--line);
+}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.7rem 0}
+.logo{display:flex;align-items:center;gap:.6rem;font-weight:800;font-size:1.05rem;letter-spacing:-.02em}
+.logo-mark{
+  width:34px;height:34px;border-radius:10px;display:grid;place-items:center;
+  background:radial-gradient(circle at 30% 25%,#FFD98A,var(--brand) 55%,var(--brand-deep));
+  box-shadow:0 0 0 4px rgba(242,169,59,.16);color:#1E2530;font-size:.7rem;font-weight:900;
+}
+.logo small{display:block;font-size:.66rem;font-weight:600;color:var(--muted);letter-spacing:.08em}
+.nav-links{display:flex;align-items:center;gap:.2rem;list-style:none;margin:0;padding:0}
+.nav-links a{
+  display:block;padding:.45rem .72rem;border-radius:9px;font-size:.92rem;font-weight:600;
+  color:var(--ink-2);transition:background .2s,color .2s;
+}
+.nav-links a:hover,.nav-links a:focus-visible{background:var(--brand-soft);color:var(--brand-deep)}
+.nav-tools{display:flex;align-items:center;gap:.5rem}
+.search{display:flex;align-items:center;gap:.4rem;background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:.3rem .5rem .3rem .8rem}
+.search input{border:0;background:transparent;outline:0;font-size:.86rem;width:9.5rem;color:var(--ink)}
+.search button{
+  border:0;background:var(--brand);color:#231a05;font-weight:700;font-size:.8rem;
+  padding:.34rem .8rem;border-radius:999px;transition:filter .2s,transform .2s;
+}
+.search button:hover{filter:brightness(1.08);transform:translateY(-1px)}
+.burger{
+  display:none;border:1px solid var(--line);background:var(--white);border-radius:10px;
+  width:42px;height:40px;align-items:center;justify-content:center;flex-direction:column;gap:4px;
+}
+.burger i{display:block;width:18px;height:2px;background:var(--ink);border-radius:2px;transition:transform .25s,opacity .2s}
+.burger[aria-expanded="true"] i:nth-child(1){transform:translateY(6px) rotate(45deg)}
+.burger[aria-expanded="true"] i:nth-child(2){opacity:0}
+.burger[aria-expanded="true"] i:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
+
+/* ============ Hero ============ */
+.hero{
+  position:relative;overflow:hidden;
+  background:
+    radial-gradient(1100px 460px at 88% -12%,rgba(242,169,59,.38),transparent 60%),
+    radial-gradient(700px 420px at 6% 110%,rgba(31,157,107,.16),transparent 62%),
+    linear-gradient(160deg,#1B2430,#28313F 58%,#333E50);
+  color:#F3F6FA;
+}
+.hero::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px));
+  background-size:56px 56px;mask-image:linear-gradient(to bottom,rgba(0,0,0,.8),transparent 86%);
+}
+.hero-inner{position:relative;z-index:2;display:grid;grid-template-columns:1.08fr .92fr;gap:2.4rem;align-items:center;padding:clamp(2.4rem,6vw,4.6rem) 0}
+.hero h1{color:#fff}
+.hero h1 em{font-style:normal;color:var(--brand)}
+.hero p{color:#C8D2E0;font-size:clamp(.95rem,1.35vw,1.06rem);max-width:38em}
+.hero-cta{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.2rem}
+.btn{
+  display:inline-flex;align-items:center;gap:.45rem;padding:.72rem 1.3rem;border-radius:11px;
+  font-weight:700;font-size:.93rem;border:1px solid transparent;transition:transform .2s,box-shadow .2s,background .2s;
+}
+.btn-primary{background:var(--brand);color:#241a04;box-shadow:0 10px 24px rgba(242,169,59,.3)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 14px 30px rgba(242,169,59,.4)}
+.btn-ghost{border-color:rgba(255,255,255,.34);color:#fff}
+.btn-ghost:hover{background:rgba(255,255,255,.1)}
+.hero-stats{display:flex;flex-wrap:wrap;gap:1.6rem;margin-top:1.8rem;padding-top:1.4rem;border-top:1px solid rgba(255,255,255,.14)}
+.hero-stats div strong{display:block;font-size:1.42rem;color:var(--brand);line-height:1.2}
+.hero-stats div span{font-size:.8rem;color:#A9B5C6}
+.hero-visual{
+  background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);border-radius:22px;
+  padding:1rem;backdrop-filter:blur(6px);
+}
+.hero-visual img{border-radius:14px;aspect-ratio:4/3;object-fit:cover;width:100%}
+.hero-visual figcaption{font-size:.78rem;color:#AFBAC9;padding:.7rem .3rem .1rem;text-align:center}
+
+/* ============ 通用 section ============ */
+section{padding:clamp(2.6rem,6vw,4.2rem) 0}
+section.alt{background:var(--white)}
+.sec-head{max-width:52em;margin-bottom:1.9rem}
+.sec-head p{margin-bottom:0}
+.grid{display:grid;gap:1.1rem}
+.g2{grid-template-columns:repeat(2,1fr)}
+.g3{grid-template-columns:repeat(3,1fr)}
+.g4{grid-template-columns:repeat(4,1fr)}
+
+/* 卡片 */
+.card{
+  background:var(--white);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.3rem 1.35rem;box-shadow:0 2px 10px rgba(31,42,58,.04);
+  transition:transform .25s,box-shadow .25s,border-color .25s;
+}
+.card:hover{transform:translateY(-4px);box-shadow:var(--shadow);border-color:#F0D8A8}
+.card h3{margin-bottom:.4rem}
+.card p:last-child{margin-bottom:0}
+.card .num{
+  display:inline-grid;place-items:center;width:32px;height:32px;border-radius:9px;
+  background:var(--brand-soft);color:var(--brand-deep);font-weight:800;font-size:.9rem;margin-bottom:.7rem;
+}
+section.alt .card{background:var(--bg)}
+
+/* 参数表 */
+.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--radius);background:var(--white)}
+table{border-collapse:collapse;width:100%;min-width:640px;font-size:.92rem}
+th,td{padding:.78rem 1rem;text-align:left;border-bottom:1px solid var(--line)}
+th{background:#EFF3F8;font-weight:700;color:var(--ink);white-space:nowrap}
+tbody tr:hover{background:#FFF9EE}
+tbody tr:last-child td{border-bottom:0}
+td strong{color:var(--brand-deep)}
+
+/* 筛选 */
+.filters{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.2rem}
+.chip{
+  border:1px solid var(--line);background:var(--white);color:var(--ink-2);
+  padding:.42rem .95rem;border-radius:999px;font-size:.86rem;font-weight:600;
+  transition:all .2s;
+}
+.chip:hover{border-color:var(--brand);color:var(--brand-deep)}
+.chip[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:#241a04}
+.empty{text-align:center;color:var(--muted);padding:2rem 1rem;display:none}
+.empty.show{display:block}
+
+/* 产品卡 */
+.p-card{display:flex;flex-direction:column;overflow:hidden;padding:0}
+.p-card figure{margin:0;position:relative;overflow:hidden;background:#EAEFF5}
+.p-card figure img{aspect-ratio:16/10;object-fit:cover;width:100%;transition:transform .5s}
+.p-card:hover figure img{transform:scale(1.05)}
+.p-body{padding:1.05rem 1.15rem 1.2rem;display:flex;flex-direction:column;gap:.35rem;flex:1}
+.tagline{display:flex;flex-wrap:wrap;gap:.35rem;margin-bottom:.1rem}
+.tag{font-size:.7rem;font-weight:700;background:var(--brand-soft);color:var(--brand-deep);padding:.2rem .55rem;border-radius:6px}
+.p-body h3{font-size:1.02rem;margin:0}
+.p-body p{font-size:.875rem;margin:0;color:var(--muted)}
+.p-foot{display:flex;align-items:center;justify-content:space-between;margin-top:.85rem;padding-top:.8rem;border-top:1px dashed var(--line)}
+.like{
+  display:inline-flex;align-items:center;gap:.35rem;border:1px solid var(--line);background:var(--white);
+  padding:.3rem .7rem;border-radius:999px;font-size:.8rem;font-weight:700;color:var(--muted);transition:all .2s;
+}
+.like:hover{border-color:var(--brand);color:var(--brand-deep)}
+.like.on{background:#FFECEF;border-color:#F5B3BE;color:#D8455F}
+.like.on span{transform:scale(1.001)}
+.fav{
+  border:1px solid var(--line);background:var(--white);border-radius:9px;padding:.3rem .62rem;
+  font-size:.78rem;font-weight:700;color:var(--muted);transition:all .2s;
+}
+.fav:hover{border-color:var(--brand);color:var(--brand-deep)}
+.fav.on{background:var(--brand-soft);border-color:#EFCB93;color:var(--brand-deep)}
+.fav.on::after{content:" ★";color:var(--brand-deep)}
+
+/* 时间线 */
+.timeline{position:relative;padding-left:1.5rem;margin:0;list-style:none}
+.timeline::before{content:"";position:absolute;left:.32rem;top:.4rem;bottom:.4rem;width:2px;background:linear-gradient(var(--brand),rgba(242,169,59,.15))}
+.timeline li{position:relative;padding:0 0 1.4rem .6rem}
+.timeline li::before{
+  content:"";position:absolute;left:-1.32rem;top:.5rem;width:11px;height:11px;border-radius:50%;
+  background:var(--brand);box-shadow:0 0 0 4px rgba(242,169,59,.2);
+}
+.timeline h3{font-size:1rem;margin-bottom:.2rem}
+.timeline .when{font-size:.76rem;font-weight:800;color:var(--brand-deep);letter-spacing:.06em}
+.timeline p{font-size:.9rem;margin-bottom:0}
+
+/* 双栏图文 */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:2rem;align-items:center}
+.split figure{margin:0;border-radius:var(--radius);overflow:hidden;border:1px solid var(--line)}
+.split img{aspect-ratio:4/3;object-fit:cover;width:100%}
+.checks{list-style:none;margin:1rem 0 0;padding:0;display:grid;gap:.55rem}
+.checks li{position:relative;padding-left:1.6rem;font-size:.92rem;color:var(--ink-2)}
+.checks li::before{
+  content:"✓";position:absolute;left:0;top:-1px;width:1.15rem;height:1.15rem;border-radius:50%;
+  background:var(--brand-soft);color:var(--brand-deep);font-size:.72rem;font-weight:900;
+  display:grid;place-items:center;
+}
+
+/* FAQ */
+.faq{display:grid;gap:.7rem;max-width:60rem}
+.faq-item{background:var(--white);border:1px solid var(--line);border-radius:13px;overflow:hidden}
+section.alt .faq-item{background:var(--bg)}
+.faq-q{
+  width:100%;display:flex;justify-content:space-between;align-items:center;gap:1rem;
+  background:transparent;border:0;text-align:left;padding:1rem 1.15rem;font-weight:700;font-size:.95rem;color:var(--ink);
+}
+.faq-q .ico{flex:0 0 auto;width:22px;height:22px;border-radius:50%;background:var(--brand-soft);color:var(--brand-deep);display:grid;place-items:center;font-weight:800;transition:transform .25s}
+.faq-item.open .faq-q .ico{transform:rotate(45deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .3s ease;padding:0 1.15rem}
+.faq-a p{font-size:.9rem;margin:0 0 1rem}
+
+/* 动态 */
+.news{display:grid;gap:1rem}
+.news-item{display:grid;grid-template-columns:auto 1fr;gap:1rem;align-items:start;background:var(--white);border:1px solid var(--line);border-radius:14px;padding:1.05rem 1.15rem}
+.news-item .date{
+  text-align:center;background:var(--brand-soft);border-radius:10px;padding:.4rem .7rem;
+  color:var(--brand-deep);font-weight:800;line-height:1.15;min-width:66px;
+}
+.news-item .date span{display:block;font-size:.66rem;font-weight:700;letter-spacing:.08em}
+.news-item h3{font-size:.98rem;margin-bottom:.2rem}
+.news-item p{font-size:.88rem;margin:0;color:var(--muted)}
+.news-item .more{display:inline-block;margin-top:.45rem;font-size:.8rem;font-weight:700;color:var(--brand-deep);border:0;background:none;padding:0}
+.news-item .more:hover{text-decoration:underline}
+
+/* 评价 */
+.quotes{display:grid;grid-template-columns:repeat(3,1fr);gap:1.1rem}
+.quote{background:var(--white);border:1px solid var(--line);border-left:3px solid var(--brand);border-radius:12px;padding:1.1rem 1.2rem}
+.quote p{font-size:.9rem;margin-bottom:.8rem}
+.quote footer{font-size:.8rem;color:var(--muted);font-weight:700}
+
+/* 弹窗 */
+.modal{
+  position:fixed;inset:0;z-index:120;display:none;place-items:center;padding:1.2rem;
+  background:rgba(18,24,34,.6);backdrop-filter:blur(3px);
+}
+.modal.show{display:grid}
+.modal-box{
+  background:var(--white);border-radius:20px;max-width:520px;width:100%;padding:1.5rem;
+  box-shadow:0 24px 60px rgba(12,18,28,.32);animation:pop .25s ease;
+}
+@keyframes pop{from{transform:translateY(14px) scale(.97);opacity:0}to{transform:none;opacity:1}}
+.modal-box h3{margin-bottom:.5rem}
+.modal-box p{font-size:.9rem}
+.modal-box label{display:block;font-size:.82rem;font-weight:700;margin:.7rem 0 .3rem;color:var(--ink)}
+.modal-box input,.modal-box textarea{
+  width:100%;border:1px solid var(--line);border-radius:10px;padding:.6rem .8rem;font:inherit;font-size:.9rem;
+  background:var(--bg);color:var(--ink);resize:vertical;
+}
+.modal-actions{display:flex;gap:.6rem;justify-content:flex-end;margin-top:1.1rem}
+.btn-sm{padding:.55rem 1rem;font-size:.86rem;border-radius:10px}
+.btn-plain{background:var(--bg);border:1px solid var(--line);color:var(--ink-2)}
+.btn-plain:hover{background:#EDF1F7}
+
+/* Toast */
+.toast{
+  position:fixed;left:50%;bottom:2rem;transform:translate(-50%,20px);z-index:200;
+  background:#1E2530;color:#fff;padding:.7rem 1.2rem;border-radius:999px;font-size:.86rem;font-weight:600;
+  opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;box-shadow:0 12px 30px rgba(0,0,0,.28);
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* 回到顶部 */
+.totop{
+  position:fixed;right:1.2rem;bottom:1.4rem;z-index:90;width:46px;height:46px;border-radius:50%;
+  border:1px solid var(--line);background:var(--white);color:var(--ink);display:grid;place-items:center;
+  font-size:1rem;box-shadow:var(--shadow);opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;
+}
+.totop.show{opacity:1;pointer-events:auto}
+.totop:hover{transform:translateY(-3px);border-color:var(--brand);color:var(--brand-deep)}
+
+/* 页脚 */
+footer.site{background:#1B232F;color:#B6C1D1;padding:2.6rem 0 1.4rem;margin-top:1rem}
+footer.site h4{color:#fff;font-size:.95rem;margin-bottom:.8rem}
+.f-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:1.8rem}
+.f-grid ul{list-style:none;margin:0;padding:0;display:grid;gap:.45rem;font-size:.87rem}
+.f-grid a:hover{color:var(--brand)}
+.f-logo{display:flex;align-items:center;gap:.6rem;font-weight:800;color:#fff;margin-bottom:.7rem}
+.f-logo .logo-mark{box-shadow:0 0 0 4px rgba(242,169,59,.16)}
+.f-grid p{font-size:.85rem;color:#94A2B6;margin:0}
+.f-bottom{
+  margin-top:2rem;padding-top:1.1rem;border-top:1px solid rgba(255,255,255,.1);
+  display:flex;flex-wrap:wrap;gap:.6rem 1.2rem;justify-content:space-between;font-size:.8rem;color:#8494A8;
+}
+.f-bottom button{border:0;background:rgba(255,255,255,.08);color:#D3DBE6;border-radius:8px;padding:.35rem .7rem;font-size:.78rem}
+.f-bottom button:hover{background:var(--brand);color:#241a04}
+
+/* ============ 响应式 ============ */
+@media (max-width:1024px){
+  .hero-inner{grid-template-columns:1fr;gap:1.8rem}
+  .g4{grid-template-columns:repeat(2,1fr)}
+  .quotes{grid-template-columns:1fr 1fr}
+  .f-grid{grid-template-columns:1fr 1fr}
+  .split{grid-template-columns:1fr}
+}
+@media (max-width:768px){
+  html{font-size:15.5px}
+  .nav-links{
+    position:absolute;left:0;right:0;top:100%;flex-direction:column;align-items:stretch;
+    background:var(--white);border-bottom:1px solid var(--line);padding:.5rem 4vw 1rem;
+    gap:.15rem;display:none;box-shadow:0 16px 30px rgba(20,28,40,.1);
+  }
+  .nav-links.open{display:flex}
+  .nav-links a{padding:.72rem .8rem;font-size:.95rem}
+  .burger{display:flex}
+  .nav-tools .search{display:none}
+  .g3,.g2{grid-template-columns:1fr}
+  .g4{grid-template-columns:1fr 1fr}
+  .quotes{grid-template-columns:1fr}
+  .f-grid{grid-template-columns:1fr 1fr;gap:1.3rem}
+  .hero-stats{gap:1.1rem}
+  .news-item{grid-template-columns:1fr}
+  .news-item .date{display:flex;gap:.5rem;align-items:baseline;justify-content:flex-start}
+  .news-item .date span{display:inline}
+}
+@media (max-width:520px){
+  .g4{grid-template-columns:1fr}
+  .f-grid{grid-template-columns:1fr}
+  .hero-visual{padding:.7rem}
+  .totop{right:.9rem;bottom:1rem;width:42px;height:42px}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="wrap">
+    <span>3528黄色LED行业技术支持 · 2026年12月更新</span>
+    <span>共 <b>28</b> 款在产型号 · 支持样品申请与批量备货</span>
+  </div>
+</div>
+
+<header class="site">
+  <div class="wrap nav">
+    <a class="logo" href="#top" aria-label="3528黄色LED 首页">
+      <span class="logo-mark" aria-hidden="true">LED</span>
+      <span>3528黄色LED<small>SMD 黄光贴片光源</small></span>
+    </a>
+
+    <nav aria-label="主导航">
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#intro">产品概览</a></li>
+        <li><a href="#specs">参数规格</a></li>
+        <li><a href="#models">型号筛选</a></li>
+        <li><a href="#craft">封装工艺</a></li>
+        <li><a href="#apps">应用场景</a></li>
+        <li><a href="#news">行业资讯</a></li>
+        <li><a href="#faq">常见问答</a></li>
+        <li><a href="#contact">联系咨询</a></li>
+      </ul>
+    </nav>
+
+    <div class="nav-tools">
+      <div class="search" role="search">
+        <label for="navSearch" class="sr-only" style="position:absolute;left:-9999px">搜索型号</label>
+        <input id="navSearch" type="search" placeholder="搜型号 / 波长 / 亮度" autocomplete="off">
+        <button type="button" id="navSearchBtn">搜索</button>
+      </div>
+      <button class="burger" id="burger" aria-expanded="false" aria-controls="navLinks" aria-label="展开或收起导航菜单">
+        <i></i><i></i><i></i>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ========== HERO ========== -->
+  <section class="hero" style="padding:0">
+    <div class="wrap hero-inner">
+      <div>
+        <span class="eyebrow">3.5mm × 2.8mm · 贴片黄光光源</span>
+        <h1>3528<em>黄色LED</em>：稳定黄光贴片灯珠的完整选型指南</h1>
+        <p>3528黄色LED是一种外形尺寸为 3.5mm × 2.8mm 的表面贴装发光器件，以 585–595nm 黄光波段为主，亮度覆盖 40–180mcd，广泛用于状态指示、氛围照明、车载内饰与背光模组。本文汇总封装结构、光电参数、SMT 贴装要点与老化验证数据，帮助工程与采购人员在一次选型中拿下全部关键指标。</p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="#models">查看在产型号 →</a>
+          <a class="btn btn-ghost" href="#specs">下载参数对照</a>
+        </div>
+        <div class="hero-stats">
+          <div><strong>3.5×2.8mm</strong><span>标准封装尺寸</span></div>
+          <div><strong>585–595nm</strong><span>主波长区间</span></div>
+          <div><strong>50,000h</strong><span>典型光衰寿命</span></div>
+          <div><strong>±5nm</strong><span>分光波长精度</span></div>
+        </div>
+      </div>
+      <figure class="hero-visual">
+        <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1000&q=70" width="1000" height="750" alt="3528黄色LED贴片灯珠在电路板上的黄光发光效果与焊盘排列">
+        <figcaption>3528黄色LED完成回流焊后的黄光点发光状态实拍</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ========== 产品概览 ========== -->
+  <section id="intro">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">产品概览</span>
+        <h2>为什么大量项目优先选用3528黄色LED</h2>
+        <p>在贴片光源家族中，3528 属于兼顾手工调试便利性与自动贴装效率的中等尺寸封装。相比 0603、0805 等小尺寸器件，3528 黄色LED拥有更大的发光面与散热焊盘，单颗出光量高、一致性表现稳定，在长条形灯带、面板指示以及仪表背光中被反复验证。</p>
+      </div>
+
+      <div class="grid g4">
+        <article class="card">
+          <span class="num">01</span>
+          <h3>发光面更大，观感柔和</h3>
+          <p>3528黄色LED的芯片封装腔体更宽，光斑均匀度优于小尺寸器件，近距离观看时不易出现刺眼亮点，适合需要柔和黄光的指示与装饰场景。</p>
+        </article>
+        <article class="card">
+          <span class="num">02</span>
+          <h3>散热路径短，衰减可控</h3>
+          <p>底部双焊盘结构将热量直接导入铝基板或 FR-4 铜箔，持续点亮后结温上升平缓，30 分钟暖机光通量波动通常控制在 3% 以内。</p>
+        </article>
+        <article class="card">
+          <span class="num">03</span>
+          <h3>分光分档，批量一致</h3>
+          <p>按主波长、亮度、正向电压三维分档，5000 颗同批次 3528黄光灯珠装在一条灯带上，肉眼几乎看不出色差接缝。</p>
+        </article>
+        <article class="card">
+          <span class="num">04</span>
+          <h3>贴装容差友好</h3>
+          <p>3.5mm 焊盘间距适配常规 0402 以下贴片机的视觉对位精度，回流焊后立碑、偏位上锡不良率显著低于更小尺寸黄光灯珠。</p>
+        </article>
+      </div>
+
+      <div class="split" style="margin-top:2.4rem">
+        <figure>
+          <img src="https://images.unsplash.com/photo-1555949963-aa79dcee981c?auto=format&fit=crop&w=900&q=70" width="900" height="675" alt="工程师在检测3528黄色LED灯珠的波长与亮度分档数据">
+        </figure>
+        <div>
+          <h3>一颗灯珠背后的四道检测</h3>
+          <p>每一批 3528黄色LED在出厂前都要经过外观检查、光电参数测试、分光分档与老化抽检。光电测试在 20mA 恒流条件下读取亮度与正向电压，分光机按 ±5nm 的波长精度归档，老化环节以 85℃、额定电流持续点亮 1000 小时并记录光衰曲线。</p>
+          <ul class="checks">
+            <li>外观：胶体无气泡、支架无氧化、引脚镀层均匀</li>
+            <li>光电：亮度、主波长、正向电压三维同步测量</li>
+            <li>分档：同档位色差 Δu'v' 小于 0.005</li>
+            <li>老化：1000 小时后光通量保持率不低于 92%</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== 参数规格 ========== -->
+  <section id="specs" class="alt">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">参数规格</span>
+        <h2>3528黄色LED核心参数对照</h2>
+        <p>下表列出当前主力在产的四个亮度档位，覆盖常规指示、氛围装饰与背光模组三类典型需求。所有数据在 25℃、相对湿度 60% 环境下测得，测试电流为 20mA，允许公差 ±10%。</p>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <caption style="position:absolute;left:-9999px">3528黄色LED核心参数对照表</caption>
+          <thead>
+            <tr>
+              <th scope="col">亮度档位</th>
+              <th scope="col">主波长</th>
+              <th scope="col">发光强度</th>
+              <th scope="col">正向电压</th>
+              <th scope="col">视角</th>
+              <th scope="col">推荐电流</th>
+              <th scope="col">典型用途</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>标准档</strong></td>
+              <td>588–592nm</td>
+              <td>45–80mcd</td>
+              <td>1.9–2.1V</td>
+              <td>120°</td>
+              <td>15–20mA</td>
+              <td>面板状态指示、家电显示</td>
+            </tr>
+            <tr>
+              <td><strong>中亮档</strong></td>
+              <td>586–590nm</td>
+              <td>80–120mcd</td>
+              <td>1.9–2.2V</td>
+              <td>120°</td>
+              <td>20mA</td>
+              <td>灯带装饰、氛围照明</td>
+            </tr>
+            <tr>
+              <td><strong>高亮档</strong></td>
+              <td>585–589nm</td>
+              <td>120–160mcd</td>
+              <td>2.0–2.2V</td>
+              <td>115°</td>
+              <td>20–25mA</td>
+              <td>车载内饰、仪表背光</td>
+            </tr>
+            <tr>
+              <td><strong>超高亮档</strong></td>
+              <td>585–588nm</td>
+              <td>160–185mcd</td>
+              <td>2.0–2.3V</td>
+              <td>110°</td>
+              <td>25–30mA</td>
+              <td>格栅氛围灯、品牌标识</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="grid g3" style="margin-top:1.6rem">
+        <article class="card">
+          <h3>绝对最大额定值</h3>
+          <p>反向电压 5V，正向峰值电流 60mA，结温上限 110℃，焊接温度 260℃ 持续不超过 10 秒。超出范围会直接影响 3528黄色LED的长期可靠性。</p>
+        </article>
+        <article class="card">
+          <h3>环境与存储</h3>
+          <p>工作温度 −40℃ 至 +85℃，存储温度 −40℃ 至 +100℃。拆封后建议在 30℃、湿度 60% 以内使用完毕，否则需重新烘烤再上机。</p>
+        </article>
+        <article class="card">
+          <h3>防静电等级</h3>
+          <p>人体模型静电敏感度 2000V 以上，产线需配备防静电手环、离子风机与接地工作台，避免裸手直接接触黄色贴片灯珠的胶体。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== 型号筛选 ========== -->
+  <section id="models">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">型号筛选</span>
+        <h2>按需求筛选在产3528黄色LED型号</h2>
+        <p>通过下方的分类标签快速缩小范围，也可以使用顶部搜索框按型号、波长或亮度关键词过滤。点击卡片右下角的爱心可记录关注状态。</p>
+      </div>
+
+      <div class="filters" id="filters" role="group" aria-label="产品分类筛选">
+        <button class="chip" type="button" data-filter="all" aria-pressed="true">全部型号</button>
+        <button class="chip" type="button" data-filter="indicator" aria-pressed="false">指示类</button>
+        <button class="chip" type="button" data-filter="decor" aria-pressed="false">装饰类</button>
+        <button class="chip" type="button" data-filter="auto" aria-pressed="false">车规类</button>
+        <button class="chip" type="button" data-filter="backlight" aria-pressed="false">背光类</button>
+      </div>
+
+      <div class="grid g3" id="productGrid">
+        <article class="card p-card" data-cat="indicator" data-key="Y3528-S4 标准档 指示 588nm 60mcd">
+          <figure>
+            <img src="https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=800&q=70" width="800" height="500" alt="Y3528-S4 标准档3528黄色LED用于家电面板状态指示">
+          </figure>
+          <div class="p-body">
+            <div class="tagline"><span class="tag">指示类</span><span class="tag">标准档</span></div>
+            <h3>Y3528-S4 标准档</h3>
+            <p>亮度 45–80mcd，主波长 588–592nm，适配家电控制面板与仪器状态指示，低功耗长时间点亮不发黄。</p>
+            <div class="p-foot">
+              <button class="like" type="button" aria-pressed="false">♥ <span class="likeNum">128</span></button>
+              <button class="fav" type="button" aria-pressed="false">收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card p-card" data-cat="decor" data-key="Y3528-M6 中亮档 灯带 装饰 588nm 100mcd">
+          <figure>
+            <img src="https://images.unsplash.com/photo-1513506003901-1e6a229e2d15?auto=format&fit=crop&w=800&q=70" width="800" height="500" alt="Y3528-M6 中亮档3528黄光灯珠在柔性灯带上的柔光装饰效果">
+          </figure>
+          <div class="p-body">
+            <div class="tagline"><span class="tag">装饰类</span><span class="tag">中亮档</span></div>
+            <h3>Y3528-M6 中亮档</h3>
+            <p>亮度 80–120mcd，120° 大视角，适合柔性灯带与橱柜氛围光，串联 3 颗即可在 5V 下稳定工作。</p>
+            <div class="p-foot">
+              <button class="like" type="button" aria-pressed="false">♥ <span class="likeNum">214</span></button>
+              <button class="fav" type="button" aria-pressed="false">收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card p-card" data-cat="auto" data-key="Y3528-A8 车规 高亮档 586nm 150mcd">
+          <figure>
+            <img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=800&q=70" width="800" height="500" alt="Y3528-A8 车规高亮档3528黄色LED用于汽车内饰氛围灯">
+          </figure>
+          <div class="p-body">
+            <div class="tagline"><span class="tag">车规类</span><span class="tag">高亮档</span></div>
+            <h3>Y3528-A8 车规高亮档</h3>
+            <p>亮度 120–160mcd，通过 85℃ 高温加速老化验证，适用于车内氛围灯、门板导光条与中控指示。</p>
+            <div class="p-foot">
+              <button class="like" type="button" aria-pressed="false">♥ <span class="likeNum">302</span></button>
+              <button class="fav" type="button" aria-pressed="false">收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card p-card" data-cat="backlight" data-key="Y3528-B2 背光 超高亮 586nm 175mcd">
+          <figure>
+            <img src="https://images.unsplash.com/photo-1517420704952-d9f39e95b43e?auto=format&fit=crop&w=800&q=70" width="800" height="500" alt="Y3528-B2 超高亮3528黄色LED用于导光板背光模组点亮">
+          </figure>
+          <div class="p-body">
+            <div class="tagline"><span class="tag">背光类</span><span class="tag">超高亮档</span></div>
+            <h3>Y3528-B2 背光超高亮</h3>
+            <p>亮度 160–185mcd，光型偏窄，适合导光板侧入式背光与按键背光，配合均光膜可获得均匀黄光面。</p>
+            <div class="p-foot">
+              <button class="like" type="button" aria-pressed="false">♥ <span class="likeNum">167</span></button>
+              <button class="fav" type="button" aria-pressed="false">收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card p-card" data-cat="indicator" data-key="Y3528-S9 指示 双色 589nm 70mcd">
+          <figure>
+            <img src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=800&q=70" width="800" height="500" alt="Y3528-S9 指示类3528黄色LED在电路板上的阵列排布">
+          </figure>
+          <div class="p-body">
+            <div class="tagline"><span class="tag">指示类</span><span class="tag">标准档</span></div>
+            <h3>Y3528-S9 稳流指示款</h3>
+            <p>内置限流结构可选，亮度 70mcd，主波长 589nm，适合电池供电设备的低功耗黄光告警与电量提示。</p>
+            <div class="p-foot">
+              <button class="like" type="button" aria-pressed="false">♥ <span class="likeNum">96</span></button>
+              <button class="fav" type="button" aria-pressed="false">收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card p-card" data-cat="decor" data-key="Y3528-D3 装饰 暖黄 590nm 130mcd">
+          <figure>
+            <img src="https://images.unsplash.com/photo-1524634126442-357e0eac3c14?auto=format&fit=crop&w=800&q=70" width="800" height="500" alt="Y3528-D3 装饰类3528黄色LED营造的室内暖黄氛围光">
+          </figure>
+          <div class="p-body">
+            <div class="tagline"><span class="tag">装饰类</span><span class="tag">暖黄</span></div>
+            <h3>Y3528-D3 暖黄装饰款</h3>
+            <p>波长偏 590nm，黄中带暖，亮度 130mcd，适合酒店走廊灯带、展示柜洗墙与桌面氛围灯。</p>
+            <div class="p-foot">
+              <button class="like" type="button" aria-pressed="false">♥ <span class="likeNum">241</span></button>
+              <button class="fav" type="button" aria-pressed="false">收藏</button>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <p class="empty" id="emptyTip">没有匹配的 3528黄色LED 型号，请更换关键词，例如“车规”“背光”“590nm”。</p>
+    </div>
+  </section>
+
+  <!-- ========== 封装工艺 ========== -->
+  <section id="craft" class="alt">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">封装工艺</span>
+        <h2>从芯片到灯珠：3528黄色LED的制造流程</h2>
+        <p>黄色LED的光色稳定性，七成决定于芯片与荧光工艺，三成决定于封装与贴装。下面按生产顺序拆解关键节点，便于采购方在审厂与来料检验时逐项对照。</p>
+      </div>
+
+      <ol class="timeline">
+        <li>
+          <span class="when">STEP 01</span>
+          <h3>芯片筛选与固晶</h3>
+          <p>选用 585–595nm 波段的黄光芯片，先按亮度与波长做一次晶圆级筛选，再以银胶固晶到 PPA 反射杯底部。固晶胶量控制在杯深的三分之一以内，避免封装后出现胶层偏心。</p>
+        </li>
+        <li>
+          <span class="when">STEP 02</span>
+          <h3>金线键合</h3>
+          <p>使用 1.0mil 金线完成正负极键合，弧高留在胶体上表面 0.15mm 以下。键合后做 100% 拉力抽检，单点拉力不低于 4gf，确保 3528黄色LED在冷热冲击下不断线。</p>
+        </li>
+        <li>
+          <span class="when">STEP 03</span>
+          <h3>荧光粉配比与点胶</h3>
+          <p>黄光器件多依赖芯片波长本身出光，点胶以透明硅胶或微黄胶液为主。胶量波动会直接改变光强分布，因此每两小时称重校准一次点胶机，保证同批次 3528黄光灯珠亮度离散度在 8% 以内。</p>
+        </li>
+        <li>
+          <span class="when">STEP 04</span>
+          <h3>烘烤固化与切单</h3>
+          <p>阶梯升温固化，先 80℃ 预烘再 150℃ 终烘，防止胶体内部产生微泡。固化后切单并做编带，编带载带宽度 8mm，每盘 2000 颗，方便自动贴片机连续上料。</p>
+        </li>
+        <li>
+          <span class="when">STEP 05</span>
+          <h3>分光分档与老化</h3>
+          <p>分光机按波长、亮度、电压三维归档，打印标签并记录生产批次。每批抽 200 颗做 1000 小时老化，记录光衰与色漂，合格后放行入库。</p>
+        </li>
+      </ol>
+
+      <div class="grid g3" style="margin-top:1.8rem">
+        <article class="card">
+          <h3>SMT 贴装建议</h3>
+          <p>钢网厚度建议 0.12mm，焊盘开口略收 5%，锡膏选用中粒度免洗型。贴片机吸嘴压力控制在 0.15MPa 以内，避免压伤胶体。</p>
+        </article>
+        <article class="card">
+          <h3>回流焊曲线</h3>
+          <p>预热 150–180℃ 维持 60–90秒，峰值温度 235–245℃，液相以上时间 40–60秒。实测炉温时需在板面上贴热电偶，不可只看炉显温度。</p>
+        </article>
+        <article class="card">
+          <h3>清洗与防护</h3>
+          <p>3528黄色LED对有机溶剂敏感，清洗需使用专用水基清洗剂并控制浸泡时间。三防漆涂覆时避开胶体，防止折射率变化影响黄光观感。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== 应用场景 ========== -->
+  <section id="apps">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">应用场景</span>
+        <h2>3528黄色LED的六大落地场景</h2>
+        <p>黄光在视觉上具备良好的警告与提示属性，同时色温偏低、观感温和。以下场景均以 3528黄色LED作为核心光源，并给出可在打样阶段直接验证的电路参数。</p>
+      </div>
+
+      <div class="grid g3">
+        <article class="card">
+          <h3>家电状态指示</h3>
+          <p>咖啡机、破壁机与净水设备的待机与故障提示，常用 3528黄光灯珠配合导光柱。推荐 3mA 即可获得清晰可见的黄光，串联 220Ω 限流电阻。</p>
+        </article>
+        <article class="card">
+          <h3>汽车内饰氛围</h3>
+          <p>门板导光条、脚窝灯与中控氛围采用车规档 3528黄色LED，配合 12V 降压至 9V 的三串方案，亮度可通过 PWM 调光做无级变化。</p>
+        </article>
+        <article class="card">
+          <h3>工业设备警示</h3>
+          <p>产线急停与运行状态提示需要高对比度黄光，超高亮档 3528黄色LED在 2 米可视距离下仍能清晰辨识，配合散光罩可减少眩光。</p>
+        </article>
+        <article class="card">
+          <h3>柔性灯带装饰</h3>
+          <p>每米 60 颗 3528黄光灯珠的灯带，功率约 4.8W，适合橱柜、床头与台阶轮廓照明，弯曲半径大于 20mm 时不易出现虚焊。</p>
+        </article>
+        <article class="card">
+          <h3>按键背光模组</h3>
+          <p>薄膜按键与硅胶按键的背光常选择背光档 3528黄色LED，配合 0.3mm 均光膜，按键字符亮度差异可控制在 15% 以内。</p>
+        </article>
+        <article class="card">
+          <h3>展示与标识照明</h3>
+          <p>展柜洗墙与木质品牌标识采用暖黄档，营造偏暖的陈列氛围。多点位布置时建议每 30cm 留一颗，避免出现明显暗斑。</p>
+        </article>
+      </div>
+
+      <div class="quotes" style="margin-top:1.8rem">
+        <blockquote class="quote">
+          <p>“我们把原来的金属指示灯换成 3528黄色LED，同样的开孔尺寸下亮度提升明显，装配工艺还简化了。”——某小家电结构工程师</p>
+          <footer>净水设备项目 · 打样阶段反馈</footer>
+        </blockquote>
+        <blockquote class="quote">
+          <p>“车规档的批次一致性是关键，门板两侧导光条用同一档位灯珠后，肉眼几乎看不出左右色差。”——某汽车内饰供应商</p>
+          <footer>车内氛围灯 · 量产反馈</footer>
+        </blockquote>
+        <blockquote class="quote">
+          <p>“灯带回流焊后立碑率下降了，3.5mm 尺寸对贴片机确实友好，产线直通率提升到 99.6%。”——某灯带制造厂工艺主管</p>
+          <footer>柔性灯带产线 · 工艺改进</footer>
+        </blockquote>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== 行业资讯 ========== -->
+  <section id="news" class="alt">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">行业资讯</span>
+        <h2>黄光贴片光源动态与技术解析</h2>
+        <p>围绕 3528黄色LED的工艺演进、市场供需与选型要点，整理近期值得关注的技术动态，供研发与采购参考。</p>
+      </div>
+
+      <div class="news">
+        <article class="news-item">
+          <div class="date">12<span>月</span>03</div>
+          <div>
+            <h3>车规氛围灯需求上行，黄光贴片灯珠交期趋于稳定</h3>
+            <p>随着车内氛围照明从单色向多色扩展，588nm 附近的黄光作为过渡色被更多方案采用。近期 3528黄色LED的车规档排产集中在 3–4 周，标准档可做到现货供应。</p>
+            <button class="more" type="button" data-toast="已展开摘要：车规档交期与现货情况说明">展开摘要</button>
+          </div>
+        </article>
+        <article class="news-item">
+          <div class="date">11<span>月</span>24</div>
+          <div>
+            <h3>分光精度提升至 ±4nm，同批灯带色差进一步收窄</h3>
+            <p>新一代分光设备将 3528黄色LED的波长归档精度提高到 ±4nm，配合亮度分档收窄到 10%，长灯带连续拼接时的接缝色差问题得到明显改善。</p>
+            <button class="more" type="button" data-toast="已展开摘要：分光精度提升对灯带一致性的影响">展开摘要</button>
+          </div>
+        </article>
+        <article class="news-item">
+          <div class="date">11<span>月</span>09</div>
+          <div>
+            <h3>铝基板替代 FR-4：高亮档3528黄色LED散热方案调整</h3>
+            <p>在 25mA 以上驱动高亮档黄光灯珠时，FR-4 板材的温升更为明显。实测改用 1.0mm 铝基板后，500 小时光衰由 6.8% 降至 3.2%。</p>
+            <button class="more" type="button" data-toast="已展开摘要：铝基板与FR-4散热对比数据">展开摘要</button>
+          </div>
+        </article>
+        <article class="news-item">
+          <div class="date">10<span>月</span>28</div>
+          <div>
+            <h3>贴装端常见问题复盘：立碑与偏位如何规避</h3>
+            <p>统计产线返修数据发现，3528黄色LED的立碑多与焊盘两端热容量不对等、锡膏印刷偏移有关。将钢网开口收窄 5% 并调整两端焊盘面积后，不良率下降六成。</p>
+            <button class="more" type="button" data-toast="已展开摘要：立碑与偏位的可执行对策">展开摘要</button>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== FAQ ========== -->
+  <section id="faq">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">常见问答</span>
+        <h2>3528黄色LED选型问答</h2>
+        <p>整理工程与采购最常提出的问题，点击问题标题即可展开答案。</p>
+      </div>
+
+      <div class="faq" id="faqList">
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">
+            <span>3528黄色LED和3528黄光贴片灯珠是同一种器件吗？</span>
+            <span class="ico" aria-hidden="true">+</span>
+          </button>
+          <div class="faq-a"><p>是的，两者指同一类 3.5mm × 2.8mm 封装、以黄光波段出光的表面贴装发光器件，只是行业内的习惯叫法不同。采购下单时以型号与分档参数为准，避免只写名称造成歧义。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">
+            <span>为什么黄光灯珠的正向电压比白光亮？</span>
+            <span class="ico" aria-hidden="true">+</span>
+          </button>
+          <div class="faq-a"><p>白光器件通常在蓝光芯片上加荧光粉，整体正向电压偏高。3528黄色LED多采用直接出光的芯片结构，典型正向电压在 1.9–2.3V 区间，因此在同样限流电阻下功耗更低。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">
+            <span>同一条灯带出现色差，应该从哪些环节排查？</span>
+            <span class="ico" aria-hidden="true">+</span>
+          </button>
+          <div class="faq-a"><p>优先确认是否使用了同一分档批次；其次检查驱动电流是否稳定；最后排查散热条件。若同一批 3528黄色LED在局部位置颜色偏深，通常是该区域温升更高导致波长红移。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">
+            <span>小批量打样可以用手工焊接吗？</span>
+            <span class="ico" aria-hidden="true">+</span>
+          </button>
+          <div class="faq-a"><p>可以，但需要控制焊接温度与时间。355℃ 以内的烙铁、每只引脚停留不超过 3 秒，焊后用放大镜检查胶体是否受热变形。批量生产仍建议使用回流焊，以保证一致性。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">
+            <span>如何评估3528黄色LED的实际使用寿命？</span>
+            <span class="ico" aria-hidden="true">+</span>
+          </button>
+          <div class="faq-a"><p>以光通量衰减到初始值 70% 作为寿命判据，结合加速老化数据外推。常态下 20mA 驱动的标准档，其典型寿命在 50,000 小时左右；若长期超过 25mA 驱动，寿命会明显缩短。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">
+            <span>库存灯珠受潮后还能不能使用？</span>
+            <span class="ico" aria-hidden="true">+</span>
+          </button>
+          <div class="faq-a"><p>拆封后长时间暴露在潮湿环境中的 3528黄光灯珠，上机前需进行除湿烘烤，一般 70℃ 烘烤 24 小时。烘烤后再做小批量试贴，观察回流后是否出现气泡与光衰异常。</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== 联系咨询 ========== -->
+  <section id="contact" class="alt">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">联系咨询</span>
+        <h2>样品申请与技术对接</h2>
+        <p>提供型号、亮度档位与预计用量后，可安排样品寄送与光电参数报告。需要成本优化的项目，也可由应用工程师给出替代方案建议。</p>
+      </div>
+
+      <div class="grid g3">
+        <article class="card">
+          <h3>样品支持</h3>
+          <p>每款在产 3528黄色LED可提供 100 颗以内样品，配合分档标签与测试数据表，便于在打样阶段完成亮度与色差验证。</p>
+        </article>
+        <article class="card">
+          <h3>选型咨询</h3>
+          <p>提供驱动电流、环境温度与目标亮度，应用工程师会给出档位建议与限流电阻计算，避免因过驱导致 3528黄光灯珠寿命下降。</p>
+        </article>
+        <article class="card">
+          <h3>技术资料</h3>
+          <p>可获取封装尺寸图、回流焊温度曲线建议、分档说明与老化报告摘要，用于内部评审与来料检验标准的建立。</p>
+        </article>
+      </div>
+
+      <div style="margin-top:1.8rem;display:flex;flex-wrap:wrap;gap:.7rem">
+        <button class="btn btn-primary" type="button" id="openInquiry">提交咨询需求</button>
+        <button class="btn btn-plain btn-sm" type="button" id="shareBtn" style="border:1px solid var(--line);background:var(--white)">分享本页</button>
+        <button class="btn btn-plain btn-sm" type="button" id="copyLink" style="border:1px solid var(--line);background:var(--white)">复制链接</button>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="f-grid">
+      <div>
+        <div class="f-logo">
+          <span class="logo-mark" aria-hidden="true">LED</span>
+          <span>3528黄色LED</span>
+        </div>
+        <p>专注 3.5mm × 2.8mm 黄色贴片光源的选型、分档与应用支持，为指示、装饰、车规与背光方案提供稳定的黄光灯珠供应。</p>
+      </div>
+      <div>
+        <h4>产品</h4>
+        <ul>
+          <li><a href="#models">指示类 3528黄色LED</a></li>
+          <li><a href="#models">装饰类 3528黄光灯珠</a></li>
+          <li><a href="#models">车规类黄色贴片灯珠</a></li>
+          <li><a href="#models">背光类3528灯珠</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>技术</h4>
+        <ul>
+          <li><a href="#specs">3528灯珠参数对照</a></li>
+          <li><a href="#craft">封装与贴装工艺</a></li>
+          <li><a href="#apps">典型应用场景</a></li>
+          <li><a href="#faq">选型常见问答</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>服务</h4>
+        <ul>
+          <li><a href="#news">行业资讯</a></li>
+          <li><a href="#contact">样品申请</a></li>
+          <li><a href="#contact">技术资料索取</a></li>
+          <li><a href="#top">回到页面顶部</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="f-bottom">
+      <span>© 2026 3528黄色LED 技术支持文档 · 参数以实测为准</span>
+      <span>
+        <button type="button" id="reportBtn">内容反馈</button>
+      </span>
+    </div>
+  </div>
+</footer>
+
+<button class="totop" id="toTop" type="button" aria-label="回到页面顶部">↑</button>
+
+<!-- 咨询弹窗 -->
+<div class="modal" id="inquiryModal" role="dialog" aria-modal="true" aria-labelledby="inquiryTitle">
+  <div class="modal-box">
+    <h3 id="inquiryTitle">提交3528黄色LED咨询需求</h3>
+    <p>请填写选型相关信息，我们将按型号与用量提供样品与参数报告建议。</p>
+    <form id="inquiryForm">
+      <label for="inqModel">关注型号或档位</label>
+      <input id="inqModel" name="model" type="text" placeholder="例如：Y3528-A8 车规高亮档" required>
+      <label for="inqNote">用量与使用环境</label>
+      <textarea id="inqNote" name="note" rows="3" placeholder="月用量约 5000 颗，用于车内氛围灯，环境温度 60℃"></textarea>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-plain btn-sm" id="closeInquiry">取消</button>
+        <button type="submit" class="btn btn-primary btn-sm">提交需求</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- 反馈弹窗 -->
+<div class="modal" id="reportModal" role="dialog" aria-modal="true" aria-labelledby="reportTitle">
+  <div class="modal-box">
+    <h3 id="reportTitle">内容反馈</h3>
+    <p>如发现参数、型号或说明与实际不符，请简要描述，我们会复核并更新页面内容。</p>
+    <form id="reportForm">
+      <label for="reportText">问题描述</label>
+      <textarea id="reportText" name="text" rows="3" placeholder="例如：某亮度的典型电流与表格标注不一致" required></textarea>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-plain btn-sm" id="closeReport">取消</button>
+        <button type="submit" class="btn btn-primary btn-sm">提交反馈</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  'use strict';
+
+  /* ---------- Toast ---------- */
+  var toastEl = document.getElementById('toast');
+  var toastTimer = null;
+  function toast(msg){
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toastEl.classList.remove('show'); }, 2200);
+  }
+
+  /* ---------- 移动端导航折叠 ---------- */
+  var burger = document.getElementById('burger');
+  var navLinks = document.getElementById('navLinks');
+  burger.addEventListener('click', function(){
+    var open = navLinks.classList.toggle('open');
+    burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  navLinks.addEventListener('click', function(e){
+    if(e.target.tagName === 'A' && window.innerWidth <= 768){
+      navLinks.classList.remove('open');
+      burger.setAttribute('aria-expanded','false');
+    }
+  });
+
+  /* ---------- 筛选 + 搜索 ---------- */
+  var grid = document.getElementById('productGrid');
+  var cards = Array.prototype.slice.call(grid.querySelectorAll('.p-card'));
+  var emptyTip = document.getElementById('emptyTip');
+  var filters = document.getElementById('filters');
+  var currentFilter = 'all';
+  var currentQuery = '';
+
+  function applyFilter(){
+    var visible = 0;
+    cards.forEach(function(card){
+      var catOK = (currentFilter === 'all') || (card.dataset.cat === currentFilter);
+      var key = (card.dataset.key || '').toLowerCase() + ' ' + card.textContent.toLowerCase();
+      var qOK = !currentQuery || key.indexOf(currentQuery) > -1;
+      var show = catOK && qOK;
+      card.style.display = show ? '' : 'none';
+      if(show) visible++;
+    });
+    emptyTip.classList.toggle('show', visible === 0);
+  }
+
+  filters.addEventListener('click', function(e){
+    var btn = e.target.closest('.chip');
+    if(!btn) return;
+    Array.prototype.forEach.call(filters.querySelectorAll('.chip'), function(c){
+      c.setAttribute('aria-pressed', c === btn ? 'true' : 'false');
+    });
+    currentFilter = btn.dataset.filter;
+    applyFilter();
+  });
+
+  var navSearch = document.getElementById('navSearch');
+  var navSearchBtn = document.getElementById('navSearchBtn');
+  function doSearch(){
+    currentQuery = (navSearch.value || '').trim().toLowerCase();
+    applyFilter();
+    var target = document.getElementById('models');
+    if(target) target.scrollIntoView({behavior:'smooth', block:'start'});
+    if(currentQuery){
+      var visible = cards.some(function(c){ return c.style.display !== 'none'; });
+      toast(visible ? '已筛选出与“' + navSearch.value.trim() + '”相关的3528黄色LED型号' : '未找到匹配型号，请更换关键词');
+    }
+  }
+  navSearchBtn.addEventListener('click', doSearch);
+  navSearch.addEventListener('keydown', function(e){
+    if(e.key === 'Enter'){ e.preventDefault(); doSearch(); }
+  });
+
+  /* ---------- 点赞 ---------- */
+  grid.addEventListener('click', function(e){
+    var likeBtn = e.target.closest('.like');
+    if(likeBtn){
+      var numEl = likeBtn.querySelector('.likeNum');
+      var n = parseInt(numEl.textContent, 10) || 0;
+      var on = likeBtn.classList.toggle('on');
+      likeBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
+      numEl.textContent = on ? (n + 1) : (n - 1);
+      toast(on ? '已为这款3528黄色LED点过赞' : '已取消点赞');
+      return;
+    }
+    var favBtn = e.target.closest('.fav');
+    if(favBtn){
+      var fav = favBtn.classList.toggle('on');
+      favBtn.setAttribute('aria-pressed', fav ? 'true' : 'false');
+      favBtn.textContent = fav ? '已收藏' : '收藏';
+      toast(fav ? '已收藏该型号，方便后续对比参数' : '已取消收藏');
+    }
+  });
+
+  /* ---------- FAQ 折叠 ---------- */
+  var faqList = document.getElementById('faqList');
+  faqList.addEventListener('click', function(e){
+    var q = e.target.closest('.faq-q');
+    if(!q) return;
+    var item = q.parentElement;
+    var panel = item.querySelector('.faq-a');
+    var expanded = q.getAttribute('aria-expanded') === 'true';
+    q.setAttribute('aria-expanded', expanded ? 'false' : 'true');
+    item.classList.toggle('open', !expanded);
+    panel.style.maxHeight = expanded ? '0px' : (panel.scrollHeight + 'px');
+  });
+  window.addEventListener('resize', function(){
+    Array.prototype.forEach.call(faqList.querySelectorAll('.faq-item.open .faq-a'), function(p){
+      p.style.maxHeight = p.scrollHeight + 'px';
+    });
+  });
+
+  /* ---------- 资讯展开摘要 ---------- */
+  document.addEventListener('click', function(e){
+    var btn = e.target.closest('.more');
+    if(btn){
+      var msg = btn.dataset.toast || '已展开摘要';
+      toast(msg);
+    }
+  });
+
+  /* ---------- 弹窗：咨询 / 反馈 ---------- */
+  var inquiryModal = document.getElementById('inquiryModal');
+  var reportModal = document.getElementById('reportModal');
+  function openModal(m){ m.classList.add('show'); }
+  function closeModal(m){ m.classList.remove('show'); }
+
+  document.getElementById('openInquiry').addEventListener('click', function(){ openModal(inquiryModal); });
+  document.getElementById('closeInquiry').addEventListener('click', function(){ closeModal(inquiryModal); });
+  document.getElementById('inquiryForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    closeModal(inquiryModal);
+    this.reset();
+    toast('咨询需求已提交，我们会按型号补充参数说明');
+  });
+
+  document.getElementById('reportBtn').addEventListener('click', function(){ openModal(reportModal); });
+  document.getElementById('closeReport').addEventListener('click', function(){ closeModal(reportModal); });
+  document.getElementById('reportForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    closeModal(reportModal);
+    this.reset();
+    toast('反馈已收到，感谢协助校准3528黄色LED参数');
+  });
+
+  [inquiryModal, reportModal].forEach(function(m){
+    m.addEventListener('click', function(e){ if(e.target === m) closeModal(m); });
+  });
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape'){ closeModal(inquiryModal); closeModal(reportModal); }
+  });
+
+  /* ---------- 分享与复制链接 ---------- */
+  document.getElementById('copyLink').addEventListener('click', function(){
+    var url = window.location.href;
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(function(){ toast('页面链接已复制到剪贴板'); }, function(){ toast('复制失败，请手动选择地址栏链接'); });
+    } else {
+      var ta = document.createElement('textarea');
+      ta.value = url; document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); toast('页面链接已复制到剪贴板'); }
+      catch(err){ toast('复制失败，请手动选择地址栏链接'); }
+      document.body.removeChild(ta);
+    }
+  });
+  document.getElementById('shareBtn').addEventListener('click', function(){
+    if(navigator.share){
+      navigator.share({title: document.title, url: window.location.href}).catch(function(){});
+    } else {
+      toast('可复制本页链接后分享给同事：3528黄色LED选型指南');
+    }
+  });
+
+  /* ---------- 回到顶部 ---------- */
+  var toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function(){
+    toTop.classList.toggle('show', window.scrollY > 520);
+  }, {passive:true});
+  toTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+
+  /* ---------- 图片加载失败兜底 ---------- */
+  Array.prototype.forEach.call(document.querySelectorAll('img'), function(img){
+    img.addEventListener('error', function(){
+      img.style.background = 'linear-gradient(135deg,#FFE9BE,#F2A93B 60%,#C97C12)';
+    });
+  });
+})();
+</script>
+</body>
+  </html>
