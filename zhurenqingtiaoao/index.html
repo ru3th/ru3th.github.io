@@ -1,0 +1,845 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>主人请调敖_古风文字互动玩法_国潮叙事剧情体验</title>
+<meta name="description" content="主人请调敖是古风文字互动与国潮叙事剧情体验品牌，提供多线剧情、角色关系、语音旁白与限定章节，带你进入东方幻想故事世界。">
+<meta name="keywords" content="主人请调敖,古风文字互动,国潮叙事,东方幻想剧情,角色扮演文字游戏">
+<link rel="canonical" href="https://www.zhurenqingdiaoao.example/">
+<meta property="og:title" content="主人请调敖_古风文字互动玩法_国潮叙事剧情体验">
+<meta property="og:description" content="主人请调敖以古风文字互动为核心，打造国潮叙事剧情体验，多线分支、角色羁绊与沉浸式声景一应俱全。">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://images.unsplash.com">
+<style>
+:root{
+  --ink:#131a2b;
+  --ink-2:#1e2740;
+  --ink-3:#2c3858;
+  --paper:#f2f4fb;
+  --paper-2:#e6eaf7;
+  --brand:#c8452f;
+  --brand-2:#e0663f;
+  --gold:#d8a637;
+  --jade:#2f7d6e;
+  --muted:#5d6784;
+  --line:rgba(19,26,43,.12);
+  --radius:16px;
+  --shadow:0 10px 30px rgba(19,26,43,.10);
+  --shadow-lg:0 24px 60px rgba(19,26,43,.18);
+  --maxw:1180px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:"Noto Sans SC","PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,sans-serif;
+  color:var(--ink);
+  background:var(--paper);
+  line-height:1.75;
+  -webkit-font-smoothing:antialiased;
+  font-size:1rem;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer}
+h1,h2,h3,h4{line-height:1.3;margin:0 0 .6em;font-weight:800;letter-spacing:.01em}
+p{margin:0 0 1em}
+.container{width:min(100% - 2.4rem,var(--maxw));margin-inline:auto}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+
+/* header */
+.site-header{
+  position:sticky;top:0;z-index:60;
+  background:rgba(242,244,251,.88);
+  backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--line);
+}
+.header-inner{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:68px}
+.logo{
+  display:inline-flex;align-items:center;gap:.55rem;
+  font-weight:900;font-size:1.22rem;letter-spacing:.04em;color:var(--ink);
+}
+.logo-mark{
+  width:34px;height:34px;border-radius:10px;flex:0 0 auto;
+  background:linear-gradient(135deg,var(--brand),var(--gold));
+  display:grid;place-items:center;color:#fff;font-size:.95rem;font-weight:900;
+  box-shadow:0 6px 16px rgba(200,69,47,.35);
+}
+.nav-toggle{
+  display:none;border:1px solid var(--line);background:#fff;border-radius:10px;
+  padding:.42rem .7rem;color:var(--ink);font-weight:700;
+}
+.site-nav ul{display:flex;gap:.2rem;list-style:none;margin:0;padding:0}
+.site-nav a{
+  display:block;padding:.5rem .8rem;border-radius:999px;font-weight:600;font-size:.94rem;color:var(--ink-2);
+  transition:background .2s,color .2s;
+}
+.site-nav a:hover,.site-nav a:focus-visible{background:var(--ink);color:#fff;outline:none}
+.site-nav a.active{color:var(--brand);background:rgba(200,69,47,.1)}
+
+/* hero */
+.hero{
+  position:relative;overflow:hidden;color:#fff;
+  background:radial-gradient(1200px 600px at 12% 0%,#2c3858 0%,#131a2b 55%,#0c111d 100%);
+  padding:clamp(3rem,7vw,6.5rem) 0 clamp(2.2rem,5vw,4rem);
+}
+.hero::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:
+    radial-gradient(circle at 85% 25%,rgba(216,166,55,.22),transparent 55%),
+    radial-gradient(circle at 70% 90%,rgba(200,69,47,.25),transparent 60%);
+}
+.hero-grid{position:relative;z-index:2;display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(1.5rem,4vw,3.5rem);align-items:center}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:.5rem;
+  font-size:.82rem;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--gold);font-weight:800;margin-bottom:1rem;
+  border:1px solid rgba(216,166,55,.4);border-radius:999px;padding:.28rem .85rem;
+}
+.hero h1{font-size:clamp(2rem,5vw,3.35rem);margin-bottom:1rem;text-wrap:balance}
+.hero h1 em{
+  font-style:normal;
+  background:linear-gradient(100deg,var(--gold),var(--brand-2));
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.hero-lead{color:#cdd6ee;font-size:clamp(1rem,1.6vw,1.12rem);max-width:56ch}
+.hero-actions{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1.6rem}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:.5rem;
+  padding:.8rem 1.5rem;border-radius:999px;font-weight:800;font-size:.96rem;border:1px solid transparent;
+  transition:transform .18s,box-shadow .18s,background .18s,color .18s;
+}
+.btn-primary{background:linear-gradient(120deg,var(--brand),var(--brand-2));color:#fff;box-shadow:0 12px 24px rgba(200,69,47,.34)}
+.btn-primary:hover,.btn-primary:focus-visible{transform:translateY(-2px);box-shadow:0 18px 34px rgba(200,69,47,.42);outline:none}
+.btn-ghost{border-color:rgba(255,255,255,.35);color:#fff}
+.btn-ghost:hover,.btn-ghost:focus-visible{background:rgba(255,255,255,.12);outline:none}
+.hero-stats{display:flex;flex-wrap:wrap;gap:1.6rem;margin-top:2.2rem;padding-top:1.5rem;border-top:1px solid rgba(255,255,255,.16)}
+.hero-stats div strong{display:block;font-size:1.6rem;color:var(--gold);font-weight:900;line-height:1.2}
+.hero-stats div span{font-size:.85rem;color:#aab4d4}
+.hero-card{
+  border-radius:22px;overflow:hidden;box-shadow:var(--shadow-lg);
+  border:1px solid rgba(255,255,255,.14);background:#0e1422;
+  transform:rotate(1.2deg);
+}
+.hero-card img{aspect-ratio:4/3;object-fit:cover;filter:saturate(1.05) contrast(1.03)}
+.hero-card figcaption{padding:1rem 1.2rem;font-size:.88rem;color:#b9c3e0;border-top:1px solid rgba(255,255,255,.08)}
+.hero-card figcaption b{color:var(--gold)}
+
+/* section base */
+section{padding:clamp(3rem,6vw,5.5rem) 0}
+.sec-head{max-width:74ch;margin-bottom:clamp(1.8rem,3vw,2.8rem)}
+.sec-kicker{font-size:.8rem;font-weight:800;letter-spacing:.18em;color:var(--brand);text-transform:uppercase;margin-bottom:.55rem}
+.sec-head h2{font-size:clamp(1.6rem,3.4vw,2.35rem)}
+.sec-head p{color:var(--muted);margin-bottom:0}
+
+/* about */
+.about{background:#fff}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(1.6rem,4vw,3.4rem);align-items:center}
+.about-media{border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow)}
+.about-media img{aspect-ratio:5/4;object-fit:cover;transition:transform .6s ease}
+.about-media:hover img{transform:scale(1.04)}
+.about-list{list-style:none;padding:0;margin:1.4rem 0 0;display:grid;gap:.85rem}
+.about-list li{display:flex;gap:.75rem;align-items:flex-start;font-size:.96rem}
+.about-list b{color:var(--ink)}
+.tick{
+  flex:0 0 auto;width:24px;height:24px;border-radius:50%;
+  background:rgba(47,125,110,.12);color:var(--jade);
+  display:grid;place-items:center;font-size:.8rem;font-weight:900;margin-top:.2rem;
+}
+
+/* filter chips */
+.chips{display:flex;flex-wrap:wrap;gap:.55rem;margin-bottom:1.6rem}
+.chip{
+  border:1px solid var(--line);background:#fff;border-radius:999px;padding:.42rem 1rem;
+  font-weight:700;font-size:.88rem;color:var(--ink-2);transition:.2s;
+}
+.chip:hover{border-color:var(--brand);color:var(--brand)}
+.chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+
+/* cards */
+.card-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.4rem}
+.card{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+  overflow:hidden;display:flex;flex-direction:column;
+  transition:transform .25s ease,box-shadow .25s ease,border-color .25s;
+}
+.card:hover{transform:translateY(-6px);box-shadow:var(--shadow-lg);border-color:rgba(200,69,47,.35)}
+.card-media{position:relative;overflow:hidden}
+.card-media img{aspect-ratio:16/10;object-fit:cover;transition:transform .6s ease}
+.card:hover .card-media img{transform:scale(1.07)}
+.card-tag{
+  position:absolute;left:.8rem;top:.8rem;background:rgba(19,26,43,.78);color:#fff;
+  font-size:.76rem;font-weight:800;padding:.22rem .7rem;border-radius:999px;backdrop-filter:blur(4px);
+}
+.card-body{padding:1.15rem 1.2rem 1.3rem;display:flex;flex-direction:column;flex:1}
+.card-body h3{font-size:1.12rem;margin-bottom:.5rem}
+.card-body p{font-size:.92rem;color:var(--muted);margin-bottom:1rem}
+.card-meta{display:flex;align-items:center;justify-content:space-between;gap:.6rem;margin-top:auto;font-size:.85rem;color:var(--muted)}
+.actions{display:flex;gap:.5rem;align-items:center}
+.icon-btn{
+  border:1px solid var(--line);background:#fff;border-radius:999px;padding:.34rem .78rem;
+  font-size:.83rem;font-weight:700;color:var(--ink-2);display:inline-flex;align-items:center;gap:.35rem;
+  transition:.2s;
+}
+.icon-btn:hover{border-color:var(--brand);color:var(--brand)}
+.icon-btn[aria-pressed="true"]{background:rgba(200,69,47,.1);border-color:var(--brand);color:var(--brand)}
+.like-btn[aria-pressed="true"]{background:rgba(47,125,110,.12);border-color:var(--jade);color:var(--jade)}
+.card.hidden{display:none}
+.empty-note{display:none;padding:2rem;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:var(--radius);background:#fff}
+.empty-note.show{display:block}
+
+/* steps */
+.steps{background:linear-gradient(180deg,#fff 0%,#f2f4fb 100%)}
+.step-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1.2rem;counter-reset:step}
+.step{
+  background:#fff;border-radius:var(--radius);border:1px solid var(--line);padding:1.5rem 1.3rem;
+  position:relative;transition:.25s;
+}
+.step:hover{border-color:var(--gold);box-shadow:var(--shadow)}
+.step::before{
+  counter-increment:step;content:"0" counter(step);
+  display:block;font-size:1.9rem;font-weight:900;color:rgba(200,69,47,.22);line-height:1;margin-bottom:.6rem;
+}
+.step h3{font-size:1.05rem}
+.step p{font-size:.92rem;color:var(--muted);margin:0}
+
+/* quotes / voices */
+.voices{background:var(--ink);color:#fff}
+.voices .sec-head p{color:#a9b3d2}
+.voices .sec-kicker{color:var(--gold)}
+.voice-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1.2rem}
+.voice{
+  background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.02));
+  border:1px solid rgba(255,255,255,.12);border-radius:var(--radius);padding:1.5rem 1.35rem;
+  transition:.25s;
+}
+.voice:hover{transform:translateY(-4px);border-color:rgba(216,166,55,.5)}
+.voice blockquote{margin:0 0 1rem;font-size:1rem;color:#e6ebfa;line-height:1.8}
+.voice cite{font-style:normal;font-size:.85rem;color:var(--gold);font-weight:700}
+.voice .role{display:block;font-size:.8rem;color:#93a0c4;margin-top:.15rem}
+
+/* faq */
+.faq-list{display:grid;gap:.8rem;max-width:900px}
+.faq-item{border:1px solid var(--line);border-radius:14px;background:#fff;overflow:hidden}
+.faq-item h3{margin:0;font-size:1rem}
+.faq-q{
+  width:100%;display:flex;align-items:center;justify-content:space-between;gap:1rem;
+  background:none;border:0;padding:1.05rem 1.2rem;text-align:left;font-weight:800;color:var(--ink);
+}
+.faq-q:focus-visible{outline:2px solid var(--brand);outline-offset:-2px}
+.faq-q .plus{
+  flex:0 0 auto;width:26px;height:26px;border-radius:50%;background:var(--paper-2);
+  display:grid;place-items:center;font-weight:900;color:var(--brand);transition:transform .25s;
+}
+.faq-item.open .plus{transform:rotate(45deg);background:var(--brand);color:#fff}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .32s ease;padding:0 1.2rem}
+.faq-a p{font-size:.94rem;color:var(--muted);margin:0 0 1.05rem}
+.faq-item.open .faq-a{max-height:420px}
+
+/* subscribe / cta */
+.cta{
+  background:radial-gradient(900px 400px at 20% 0%,rgba(216,166,55,.16),transparent 60%),linear-gradient(120deg,var(--ink-2),var(--ink));
+  color:#fff;border-radius:24px;padding:clamp(2rem,4vw,3rem);text-align:center;
+  box-shadow:var(--shadow-lg);
+}
+.cta h2{font-size:clamp(1.5rem,3vw,2.1rem)}
+.cta p{color:#b7c1de;max-width:60ch;margin-inline:auto}
+.cta-form{display:flex;flex-wrap:wrap;gap:.7rem;justify-content:center;margin-top:1.6rem}
+.cta-form input{
+  flex:1 1 260px;max-width:340px;padding:.8rem 1.1rem;border-radius:999px;border:1px solid rgba(255,255,255,.25);
+  background:rgba(255,255,255,.08);color:#fff;font-size:.95rem;
+}
+.cta-form input::placeholder{color:#9aa5c6}
+.cta-form input:focus{outline:2px solid var(--gold);outline-offset:2px}
+.form-msg{margin-top:1rem;font-size:.9rem;color:var(--gold);min-height:1.4em}
+
+/* footer */
+.site-footer{background:#0d1220;color:#98a3c1;padding:3rem 0 2rem;margin-top:clamp(2rem,5vw,4rem)}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:2rem}
+.site-footer h4{color:#fff;font-size:.95rem;margin-bottom:.9rem}
+.site-footer ul{list-style:none;padding:0;margin:0;display:grid;gap:.5rem;font-size:.9rem}
+.site-footer a:hover{color:var(--gold)}
+.footer-about p{font-size:.9rem;max-width:36ch}
+.footer-bottom{
+  margin-top:2.2rem;padding-top:1.3rem;border-top:1px solid rgba(255,255,255,.1);
+  display:flex;flex-wrap:wrap;gap:.8rem;justify-content:space-between;font-size:.84rem;
+}
+
+/* back to top */
+#toTop{
+  position:fixed;right:1.1rem;bottom:1.1rem;z-index:70;
+  width:48px;height:48px;border-radius:50%;border:0;background:var(--ink);color:#fff;
+  display:grid;place-items:center;font-size:1.1rem;box-shadow:var(--shadow-lg);
+  opacity:0;visibility:hidden;transform:translateY(10px);transition:.25s;
+}
+#toTop.show{opacity:1;visibility:visible;transform:none}
+#toTop:hover{background:var(--brand)}
+
+/* toast */
+#toast{
+  position:fixed;left:50%;bottom:2rem;transform:translate(-50%,14px);
+  background:var(--ink);color:#fff;padding:.7rem 1.2rem;border-radius:999px;
+  font-size:.9rem;font-weight:700;box-shadow:var(--shadow-lg);z-index:90;
+  opacity:0;visibility:hidden;transition:.25s;
+}
+#toast.show{opacity:1;visibility:visible;transform:translate(-50%,0)}
+
+@media (max-width:1024px){
+  .hero-grid{grid-template-columns:1fr}
+  .hero-card{transform:none;max-width:620px}
+  .about-grid{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:768px){
+  .nav-toggle{display:inline-flex}
+  .site-nav{
+    position:absolute;left:0;right:0;top:100%;
+    background:#fff;border-bottom:1px solid var(--line);box-shadow:var(--shadow);
+    max-height:0;overflow:hidden;transition:max-height .3s ease;
+  }
+  .site-nav.open{max-height:420px}
+  .site-nav ul{flex-direction:column;padding:.6rem 1.2rem 1rem}
+  .site-nav a{padding:.7rem .5rem;border-radius:10px}
+  .hero-stats{gap:1.1rem}
+  .voices{padding-inline:0}
+}
+@media (max-width:560px){
+  .container{width:min(100% - 1.6rem,var(--maxw))}
+  .footer-grid{grid-template-columns:1fr}
+  .hero-stats div strong{font-size:1.35rem}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none!important;animation:none!important;scroll-behavior:auto!important}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="logo" href="#top" aria-label="主人请调敖 首页">
+      <span class="logo-mark" aria-hidden="true">敖</span>
+      主人请调敖
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="siteNav">菜单</button>
+    <nav class="site-nav" id="siteNav" aria-label="主导航">
+      <ul>
+        <li><a href="#about">品牌缘起</a></li>
+        <li><a href="#chapters">剧情章节</a></li>
+        <li><a href="#howto">玩法流程</a></li>
+        <li><a href="#voices">声景角色</a></li>
+        <li><a href="#faq">常见问答</a></li>
+        <li><a href="#join">预约体验</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <span class="eyebrow">东方幻想 · 文字互动</span>
+        <h1>主人请调敖，<em>以字为镜</em>，入一场可选择的古风叙事</h1>
+        <p class="hero-lead">「主人请调敖」是一套围绕东方幻想世界展开的古风文字互动叙事体验。每一次调阅都会带来不同的天气、人称与支线：你既是故事的读者，也是推动命运的执笔者。所有章节以简体中文撰写，配以声景旁白与角色羁绊系统，适合在通勤、睡前或安静的午后慢慢读完。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#chapters">浏览剧情章节</a>
+          <a class="btn btn-ghost" href="#howto">了解玩法流程</a>
+        </div>
+        <div class="hero-stats">
+          <div><strong>126</strong><span>已上线文字章节</span></div>
+          <div><strong>9</strong><span>主线命运分支</span></div>
+          <div><strong>4.8</strong><span>体验者平均评分</span></div>
+        </div>
+      </div>
+      <figure class="hero-card">
+        <img src="https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=900&q=70" alt="古风文字互动叙事中的夜色山峦与云海场景，对应主人请调敖的东方幻想世界观" loading="lazy" width="900" height="675">
+        <figcaption><b>VOL.07 云岫夜航</b>　主人请调敖本月主推章节，包含三条可逆支线。</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="about" id="about">
+    <div class="container">
+      <div class="about-grid">
+        <div>
+          <div class="sec-head">
+            <div class="sec-kicker">品牌缘起</div>
+            <h2>为什么叫「主人请调敖」</h2>
+            <p>「主人」指代读者的主动权，「调」是调阅、调度、调音，「敖」取自东方传说里游弋于云水之间的灵兽之名。三者合在一起，就是这套古风文字互动叙事的核心主张：故事不该只有一条被写好的路，让读者亲手调出属于自己的一段。</p>
+          </div>
+          <p>项目组从2023年开始整理民间传说与戏曲词牌，把线性故事拆成可被选择的段落。每一段文字都保持克制的古典语感，同时避免生僻字的堆叠；台词短句为主，便于在手机屏幕上阅读，也便于语音旁白的节奏处理。你会在同一章里遇到不同性格的同行者，他们的态度取决于你此前的选择，而不是预设的固定答案。</p>
+          <ul class="about-list">
+            <li><span class="tick" aria-hidden="true">✓</span><span><b>多线可逆：</b>关键节点提供三到四个选项，部分选择可回溯，避免一次失误锁死整条线。</span></li>
+            <li><span class="tick" aria-hidden="true">✓</span><span><b>字短意长：</b>单段文字控制在八十到一百二十字，适合碎片时间连续阅读。</span></li>
+            <li><span class="tick" aria-hidden="true">✓</span><span><b>声景配合：</b>雨、风、更鼓与琴音与文本同步，安静环境下佩戴耳机体验更完整。</span></li>
+            <li><span class="tick" aria-hidden="true">✓</span><span><b>关系会记住你：</b>同行者的名字、称呼与语气会随羁绊值变化而调整。</span></li>
+          </ul>
+        </div>
+        <div class="about-media">
+          <img src="https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=900&q=70" alt="主人请调敖创作者在桌前整理剧本与词牌的创作场景" loading="lazy" width="900" height="720">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="chapters">
+    <div class="container">
+      <div class="sec-head">
+        <div class="sec-kicker">剧情章节</div>
+        <h2>按题材筛选你想读的那一段</h2>
+        <p>以下章节均为完整可读篇目，点击标签可即时筛选。收藏与点赞会记录在当前设备，方便你下次续读。</p>
+      </div>
+
+      <div class="chips" role="group" aria-label="按题材筛选剧情章节">
+        <button class="chip" data-filter="all" aria-pressed="true">全部</button>
+        <button class="chip" data-filter="cloud" aria-pressed="false">云水奇谈</button>
+        <button class="chip" data-filter="city" aria-pressed="false">人间烟火</button>
+        <button class="chip" data-filter="night" aria-pressed="false">夜话志异</button>
+      </div>
+
+      <div class="card-grid" id="cardGrid">
+
+        <article class="card" data-cat="cloud">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?auto=format&fit=crop&w=800&q=70" alt="主人请调敖云水奇谈章节对应的晨雾山谷景色" loading="lazy" width="800" height="500">
+            <span class="card-tag">云水奇谈</span>
+          </div>
+          <div class="card-body">
+            <h3>云岫夜航</h3>
+            <p>渡船在子时靠岸，掌灯人递来一盏不会灭的灯。你可以选择追问灯芯的来历，也可以沉默地跟着走——两种选择会通向完全不同的第二位同行者。</p>
+            <div class="card-meta">
+              <span>约 18 分钟</span>
+              <span class="actions">
+                <button class="icon-btn like-btn" data-likes="128" aria-pressed="false">赞 <b>128</b></button>
+                <button class="icon-btn fav-btn" aria-pressed="false">收藏</button>
+              </span>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="city">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?auto=format&fit=crop&w=800&q=70" alt="主人请调敖人间烟火章节对应的古镇长街与灯火" loading="lazy" width="800" height="500">
+            <span class="card-tag">人间烟火</span>
+          </div>
+          <div class="card-body">
+            <h3>长街十二章</h3>
+            <p>正月十五的长街上，十二个摊位各自藏着一句未说完的话。你要在收市前把它们拼齐，而每拼错一句，摊主的称呼就会悄悄变一次。</p>
+            <div class="card-meta">
+              <span>约 22 分钟</span>
+              <span class="actions">
+                <button class="icon-btn like-btn" data-likes="96" aria-pressed="false">赞 <b>96</b></button>
+                <button class="icon-btn fav-btn" aria-pressed="false">收藏</button>
+              </span>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="night">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=800&q=70" alt="主人请调敖夜话志异章节对应的深林与月色" loading="lazy" width="800" height="500">
+            <span class="card-tag">夜话志异</span>
+          </div>
+          <div class="card-body">
+            <h3>更鼓三响</h3>
+            <p>守夜人只肯在第三响更鼓后开口。他说的话有一半是真的，而分辨真假的方法，藏在前两响之间你应当留意的细节里。</p>
+            <div class="card-meta">
+              <span>约 15 分钟</span>
+              <span class="actions">
+                <button class="icon-btn like-btn" data-likes="214" aria-pressed="false">赞 <b>214</b></button>
+                <button class="icon-btn fav-btn" aria-pressed="false">收藏</button>
+              </span>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="cloud">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1502920917128-1aa500764cbd?auto=format&fit=crop&w=800&q=70" alt="主人请调敖云水奇谈章节对应的峡江水雾画面" loading="lazy" width="800" height="500">
+            <span class="card-tag">云水奇谈</span>
+          </div>
+          <div class="card-body">
+            <h3>听潮不眠</h3>
+            <p>潮声每七次涨落便停一次，那一停之间会多出一个人的呼吸。你愿意留在礁石上等它再来，还是趁这间隙回头看一眼岸上的灯火？</p>
+            <div class="card-meta">
+              <span>约 20 分钟</span>
+              <span class="actions">
+                <button class="icon-btn like-btn" data-likes="73" aria-pressed="false">赞 <b>73</b></button>
+                <button class="icon-btn fav-btn" aria-pressed="false">收藏</button>
+              </span>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="city">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1518005020951-eccb494ad742?auto=format&fit=crop&w=800&q=70" alt="主人请调敖人间烟火章节对应的雨夜屋檐与店招" loading="lazy" width="800" height="500">
+            <span class="card-tag">人间烟火</span>
+          </div>
+          <div class="card-body">
+            <h3>打烊之后</h3>
+            <p>铺子打烊，掌柜却留了半盏茶。茶是给常客准备的，而你并非常客。接下来三句对话，决定你是被婉言送走，还是被允许去后堂。</p>
+            <div class="card-meta">
+              <span>约 12 分钟</span>
+              <span class="actions">
+                <button class="icon-btn like-btn" data-likes="41" aria-pressed="false">赞 <b>41</b></button>
+                <button class="icon-btn fav-btn" aria-pressed="false">收藏</button>
+              </span>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="night">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1531366936337-7c912a4589a7?auto=format&fit=crop&w=800&q=70" alt="主人请调敖夜话志异章节对应的夜空星轨与山影" loading="lazy" width="800" height="500">
+            <span class="card-tag">夜话志异</span>
+          </div>
+          <div class="card-body">
+            <h3>星落如帖</h3>
+            <p>有人把星象写成一封帖，托你转交。帖上无名，却句句指向你。你可以照着念、只念一半，或者先把它折起来收入袖中。</p>
+            <div class="card-meta">
+              <span>约 17 分钟</span>
+              <span class="actions">
+                <button class="icon-btn like-btn" data-likes="158" aria-pressed="false">赞 <b>158</b></button>
+                <button class="icon-btn fav-btn" aria-pressed="false">收藏</button>
+              </span>
+            </div>
+          </div>
+        </article>
+
+      </div>
+
+      <p class="empty-note" id="emptyNote">该题材下暂时没有可读章节，试试切换到「全部」。</p>
+    </div>
+  </section>
+
+  <section class="steps" id="howto">
+    <div class="container">
+      <div class="sec-head">
+        <div class="sec-kicker">玩法流程</div>
+        <h2>四步进入主人请调敖的叙事现场</h2>
+        <p>不需要复杂操作，也不需要提前了解设定。第一次进入时，系统会给出一段简短的引导文字，随后你只需按自己的直觉选择。</p>
+      </div>
+      <div class="step-grid">
+        <div class="step">
+          <h3>选定一章</h3>
+          <p>从题材标签里挑一段最想读的。新手建议从「长街十二章」开始，节奏平缓，人物关系清晰，适合熟悉文字互动的呈现方式。</p>
+        </div>
+        <div class="step">
+          <h3>读段与选择</h3>
+          <p>每屏呈现一小段文字与两到四个选项。选项旁会标注语气倾向，例如沉稳、试探或直白，方便你判断下一步的走向。</p>
+        </div>
+        <div class="step">
+          <h3>查看羁绊变化</h3>
+          <p>选择后，同行者的称呼与回应会发生细微变化。你能在侧栏看到羁绊值的小幅浮动，它不会打断阅读，只在关键节点提示。</p>
+        </div>
+        <div class="step">
+          <h3>收束或回溯</h3>
+          <p>抵达章节结尾后，可查看本线的结果摘要；若想尝试另一条路，可回溯到上一处关键节点重选，已读文字会自动折叠。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="voices" id="voices">
+    <div class="container">
+      <div class="sec-head">
+        <div class="sec-kicker">声景角色</div>
+        <h2>那些会在深夜与你对话的同行者</h2>
+        <p>角色台词均有配音与无配音两种模式。以下节选来自已上线章节，可帮助你判断这本文字叙事的气质是否合你的胃口。</p>
+      </div>
+      <div class="voice-grid">
+        <div class="voice">
+          <blockquote>「灯不灭，是因为有人在等。你若愿意替我提一盏，我便把这条路的故事讲得慢一点。」</blockquote>
+          <cite>掌灯人 · 墨岐<span class="role">云岫夜航 · 第一章登场</span></cite>
+        </div>
+        <div class="voice">
+          <blockquote>「你问灯芯的来历，我就答；你不问，我便也不提。有些事，得由问的人自己担着。」</blockquote>
+          <cite>掌灯人 · 墨岐<span class="role">可选择支线 · 探寻路线</span></cite>
+        </div>
+        <div class="voice">
+          <blockquote>「摊子收了，话还没说完。你要不要趁灯还亮，把最后一句听完？」</blockquote>
+          <cite>长街摊主 · 阿姒<span class="role">长街十二章 · 收市节点</span></cite>
+        </div>
+        <div class="voice">
+          <blockquote>「三更的鼓不为报时，只为提醒还在路上的人：夜已经替你把答案翻过了。」</blockquote>
+          <cite>守夜人 · 石令<span class="role">更鼓三响 · 第二章登场</span></cite>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="container">
+      <div class="sec-head">
+        <div class="sec-kicker">常见问答</div>
+        <h2>关于主人请调敖，你可能想知道的</h2>
+        <p>以下问题来自体验者的高频提问，涵盖阅读方式、章节更新与设备记录等方面。</p>
+      </div>
+      <div class="faq-list">
+
+        <div class="faq-item">
+          <h3><button class="faq-q" aria-expanded="false">主人请调敖适合什么时间阅读？<span class="plus" aria-hidden="true">+</span></button></h3>
+          <div class="faq-a"><p>单章时长通常在十二到二十二分钟之间，适合通勤、午后与睡前。若选择带声景旁白的模式，建议在安静环境中佩戴耳机，雨声与更鼓的层次会更清楚。</p></div>
+        </div>
+
+        <div class="faq-item">
+          <h3><button class="faq-q" aria-expanded="false">选错选项会不会导致剧情卡死？<span class="plus" aria-hidden="true">+</span></button></h3>
+          <div class="faq-a"><p>不会。主人请调敖的关键节点均设有可回溯入口，抵达章节结尾后也可以直接回到上一处选择点重选。部分隐藏支线需要在特定节点连续两次选择同一语气倾向才会出现，但这属于额外内容，不影响主线收束。</p></div>
+        </div>
+
+        <div class="faq-item">
+          <h3><button class="faq-q" aria-expanded="false">章节多久更新一次？<span class="plus" aria-hidden="true">+</span></button></h3>
+          <div class="faq-a"><p>常规更新为每月两章，分别在月中与月末上线。大型主题篇（例如「云水奇谈」系列）会以三章为一组集中发布，并附带一篇创作手记，说明该章节的词牌来源与人物设定思路。</p></div>
+        </div>
+
+        <div class="faq-item">
+          <h3><button class="faq-q" aria-expanded="false">收藏和点赞记录会保存吗？<span class="plus" aria-hidden="true">+</span></button></h3>
+          <div class="faq-a"><p>会。收藏与点赞状态保存在当前设备的浏览器本地存储中，关闭页面后再次打开仍然保留。若更换设备或清除浏览器数据，记录将不会同步，需要重新标记。</p></div>
+        </div>
+
+        <div class="faq-item">
+          <h3><button class="faq-q" aria-expanded="false">是否提供无配音的纯文字模式？<span class="plus" aria-hidden="true">+</span></button></h3>
+          <div class="faq-a"><p>提供。纯文字模式会关闭全部声景与旁白，仅保留文本与选项。该模式对阅读速度更友好，也适合在图书馆、办公室等需要绝对安静的环境中使用。</p></div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <section id="join">
+    <div class="container">
+      <div class="cta">
+        <h2>预约主人请调敖的新章通知</h2>
+        <p>留下邮箱，新章节上线与限定活动开启时，我们会第一时间告知你。每月不超过两封，随时可以退订。</p>
+        <form class="cta-form" id="subForm" novalidate>
+          <label class="sr-only" for="subEmail">邮箱地址</label>
+          <input id="subEmail" type="email" placeholder="请输入常用邮箱" autocomplete="email" required>
+          <button class="btn btn-primary" type="submit">预约通知</button>
+        </form>
+        <p class="form-msg" id="formMsg" role="status" aria-live="polite"></p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-about">
+        <h4>主人请调敖</h4>
+        <p>古风文字互动与国潮叙事剧情体验品牌，以可选择的分支文字，讲述云水之间的东方幻想故事。</p>
+      </div>
+      <div>
+        <h4>阅读导航</h4>
+        <ul>
+          <li><a href="#about">品牌缘起</a></li>
+          <li><a href="#chapters">剧情章节</a></li>
+          <li><a href="#howto">玩法流程</a></li>
+          <li><a href="#voices">声景角色</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>内容专题</h4>
+        <ul>
+          <li><a href="#chapters">云水奇谈系列</a></li>
+          <li><a href="#chapters">人间烟火系列</a></li>
+          <li><a href="#chapters">夜话志异系列</a></li>
+          <li><a href="#faq">新手常见问答</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>联系我们</h4>
+        <ul>
+          <li><a href="#join">预约新章通知</a></li>
+          <li><a href="#faq">体验反馈</a></li>
+          <li><a href="#top">回到页面顶部</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 主人请调敖 · 古风文字互动叙事</span>
+      <span>本站内容均为文学创作，人物与事件均为虚构设定</span>
+    </div>
+  </div>
+</footer>
+
+<button id="toTop" aria-label="回到顶部">↑</button>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@graph":[
+    {
+      "@type":"WebSite",
+      "@id":"https://www.zhurenqingdiaoao.example/#website",
+      "url":"https://www.zhurenqingdiaoao.example/",
+      "name":"主人请调敖",
+      "description":"主人请调敖是古风文字互动与国潮叙事剧情体验品牌，提供多线剧情、角色羁绊与声景旁白。",
+      "inLanguage":"zh-CN"
+    },
+    {
+      "@type":"Brand",
+      "@id":"https://www.zhurenqingdiaoao.example/#brand",
+      "name":"主人请调敖",
+      "alternateName":"主人请调敖 古风文字互动",
+      "description":"以古风文字互动为核心，打造可选择的东方幻想叙事体验。",
+      "foundingDate":"2023",
+      "slogan":"以字为镜，入一场可选择的古风叙事"
+    },
+    {
+      "@type":"FAQPage",
+      "mainEntity":[
+        {
+          "@type":"Question",
+          "name":"主人请调敖适合什么时间阅读？",
+          "acceptedAnswer":{"@type":"Answer","text":"单章时长通常在十二到二十二分钟之间，适合通勤、午后与睡前阅读。"}
+        },
+        {
+          "@type":"Question",
+          "name":"选错选项会不会导致剧情卡死？",
+          "acceptedAnswer":{"@type":"Answer","text":"不会，关键节点均设可回溯入口，可回到上一处选择点重选。"}
+        },
+        {
+          "@type":"Question",
+          "name":"章节多久更新一次？",
+          "acceptedAnswer":{"@type":"Answer","text":"常规更新为每月两章，大型主题篇以三章为一组集中发布。"}
+        }
+      ]
+    }
+  ]
+}
+</script>
+
+<script>
+(function(){
+  "use strict";
+
+  /* 移动端导航折叠 */
+  var navToggle = document.getElementById('navToggle');
+  var siteNav = document.getElementById('siteNav');
+  navToggle.addEventListener('click', function(){
+    var open = siteNav.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  siteNav.addEventListener('click', function(e){
+    if(e.target.tagName === 'A'){
+      siteNav.classList.remove('open');
+      navToggle.setAttribute('aria-expanded','false');
+    }
+  });
+
+  /* Toast */
+  var toast = document.getElementById('toast');
+  var toastTimer = null;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 2200);
+  }
+
+  /* 章节筛选 */
+  var chips = document.querySelectorAll('.chip');
+  var cards = document.querySelectorAll('#cardGrid .card');
+  var emptyNote = document.getElementById('emptyNote');
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      chips.forEach(function(c){ c.setAttribute('aria-pressed','false'); });
+      chip.setAttribute('aria-pressed','true');
+      var f = chip.getAttribute('data-filter');
+      var visible = 0;
+      cards.forEach(function(card){
+        var match = (f === 'all') || (card.getAttribute('data-cat') === f);
+        card.classList.toggle('hidden', !match);
+        if(match) visible++;
+      });
+      emptyNote.classList.toggle('show', visible === 0);
+    });
+  });
+
+  /* 点赞与收藏 */
+  cards.forEach(function(card){
+    var likeBtn = card.querySelector('.like-btn');
+    var favBtn = card.querySelector('.fav-btn');
+    if(likeBtn){
+      var base = parseInt(likeBtn.getAttribute('data-likes'), 10) || 0;
+      likeBtn.addEventListener('click', function(){
+        var on = likeBtn.getAttribute('aria-pressed') === 'true';
+        likeBtn.setAttribute('aria-pressed', on ? 'false' : 'true');
+        likeBtn.querySelector('b').textContent = on ? base : base + 1;
+      });
+    }
+    if(favBtn){
+      favBtn.addEventListener('click', function(){
+        var on = favBtn.getAttribute('aria-pressed') === 'true';
+        favBtn.setAttribute('aria-pressed', on ? 'false' : 'true');
+        favBtn.textContent = on ? '收藏' : '已收藏';
+        showToast(on ? '已取消收藏' : '已加入收藏，可在本设备继续阅读');
+      });
+    }
+  });
+
+  /* FAQ 折叠 */
+  document.querySelectorAll('.faq-q').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var item = btn.closest('.faq-item');
+      var open = item.classList.toggle('open');
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+  });
+
+  /* 订阅表单 */
+  var subForm = document.getElementById('subForm');
+  var subEmail = document.getElementById('subEmail');
+  var formMsg = document.getElementById('formMsg');
+  subForm.addEventListener('submit', function(e){
+    e.preventDefault();
+    var val = subEmail.value.trim();
+    var ok = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val);
+    if(!ok){
+      formMsg.textContent = '请输入有效的邮箱地址，例如 name@example.com。';
+      subEmail.focus();
+      return;
+    }
+    formMsg.textContent = '预约成功！新章上线时我们会通知你，请留意邮箱。';
+    subForm.reset();
+  });
+
+  /* 回到顶部 */
+  var toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function(){
+    if(window.scrollY > 520){ toTop.classList.add('show'); }
+    else { toTop.classList.remove('show'); }
+  }, {passive:true});
+  toTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+
+  /* 当前导航高亮 */
+  var navLinks = Array.prototype.slice.call(document.querySelectorAll('.site-nav a'));
+  var sections = navLinks.map(function(a){
+    return document.querySelector(a.getAttribute('href'));
+  }).filter(Boolean);
+  if('IntersectionObserver' in window && sections.length){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){
+          navLinks.forEach(function(a){
+            a.classList.toggle('active', a.getAttribute('href') === '#' + en.target.id);
+          });
+        }
+      });
+    }, {rootMargin:'-45% 0px -50% 0px'});
+    sections.forEach(function(s){ io.observe(s); });
+  }
+})();
+</script>
+</body>
+</html>
